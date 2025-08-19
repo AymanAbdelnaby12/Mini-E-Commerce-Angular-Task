@@ -1,0 +1,85 @@
+/* === Global Colors === */
+body {
+  background-color: #f8f9fa; /* خلفية فاتحة عشان الألوان تبان */
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* === Sidebar Card === */
+.card-header {
+  background-color: #106159 !important;
+}
+
+.list-group-item {
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.list-group-item.active,
+.list-group-item:hover {
+  background-color: #a06c40 !important;
+  color: #fff !important;
+  border-color: #a06c40 !important;
+}
+
+/* === Search Input === */
+.form-control {
+  border: 2px solid #106159;
+  border-radius: 30px;
+}
+
+.form-control:focus {
+  border-color: #a06c40;
+  box-shadow: 0 0 6px rgba(160, 108, 64, 0.5);
+}
+
+/* === Product Card === */
+.card {
+  border: 1px solid #ddd;
+  transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(16, 97, 89, 0.25);
+}
+
+.card-header h6 {
+  color: #106159;
+}
+
+.btn-outline-primary {
+  color: #106159;
+  border-color: #106159;
+}
+.btn-outline-primary:hover {
+  background-color: #106159;
+  color: #fff;
+}
+
+.btn-outline-success {
+  color: #a06c40;
+  border-color: #a06c40;
+}
+.btn-outline-success:hover {
+  background-color: #a06c40;
+  color: #fff;
+}
+
+/* === Pagination === */
+.page-link {
+  color: #106159;
+  border-radius: 50%;
+  margin: 0 3px;
+}
+
+.page-item.active .page-link {
+  background-color: #a06c40;
+  border-color: #a06c40;
+  color: #fff;
+}
+
+.page-link:hover {
+  background-color: #106159;
+  color: #fff;
+}
+

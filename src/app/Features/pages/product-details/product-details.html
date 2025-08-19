@@ -1,0 +1,76 @@
+<div class="container py-4">
+  <!-- Loading State -->
+  @if (isLoading) {
+    <div class="text-center my-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <p class="mt-2">Loading product details...</p>
+    </div>
+  }
+
+  <!-- Product Details -->
+  @if (productDetails && !isLoading) {
+    <div class="row g-5 align-items-center">
+      <!-- Image -->
+      <div class="col-md-6 text-center">
+        <img
+          [src]="productDetails.imageUrl"
+          [alt]="productDetails.name"
+          class="img-fluid rounded-4 shadow-sm"
+          style="max-height: 500px; object-fit: cover; width: 100%;" />
+      </div>
+
+      <!-- Info -->
+      <div class="col-md-6">
+        <h1 class="display-6 fw-bold mb-3">{{ productDetails.name }}</h1>
+        <p class="text-muted fs-5">{{ productDetails.description }}</p>
+
+        <!-- Category Badge -->
+        @if (productDetails.categoryName) {
+          <div class="mb-3">
+            <span class="badge bg-primary bg-gradient px-3 py-2">
+              {{ productDetails.categoryName }}
+            </span>
+          </div>
+        }
+
+        <!-- Price -->
+        <div class="mb-4">
+          <h3 class="text-success fw-bold">
+            {{ productDetails.price | currency:'USD':'symbol':'1.2-2' }}
+          </h3>
+        </div>
+
+        <!-- Rating Placeholder (since not in interface) -->
+        <div class="mb-4 text-warning">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-regular fa-star"></i>
+          <span class="text-muted ms-1">4.0 (10 reviews)</span>
+        </div>
+
+        <!-- Buttons -->
+        <div class="d-grid gap-3 d-md-flex">
+          <button class="btn btn-success btn-lg px-4" (click)="addToCart()">
+            <i class="fa-solid fa-cart-plus me-2"></i> Add to Cart
+          </button>
+          <button class="btn btn-outline-secondary btn-lg px-4" [routerLink]="'/product'">
+            <i class="fa-solid fa-arrow-left me-2"></i> Back
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Not Found/Error State -->
+  @if (!productDetails && !isLoading) {
+    <div class="alert alert-danger text-center my-5" role="alert">
+      <h4 class="alert-heading">Product Not Found</h4>
+      <p>Sorry, we couldn't find the product you're looking for. Please check the URL or go back.</p>
+      <a [routerLink]="'/products'" class="btn btn-outline-danger mt-2">Browse Products</a>
+    </div>
+  }
+</div>

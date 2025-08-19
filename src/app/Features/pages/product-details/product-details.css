@@ -1,0 +1,69 @@
+/* === Product Details Page Styling === */
+
+/* Loading Spinner */
+.spinner-border.text-primary {
+  color: #106159 !important;
+}
+
+/* Title */
+h1.display-6 {
+  color: #106159;
+}
+
+/* Description */
+.text-muted {
+  color: #6c757d !important;
+}
+
+/* Category Badge */
+.badge.bg-primary {
+  background-color: #a06c40 !important;
+  color: #fff !important;
+  font-size: 0.9rem;
+  border-radius: 12px;
+}
+
+/* Price */
+.text-success {
+  color: #106159 !important;
+}
+
+/* Rating Stars */
+.text-warning i {
+  color: #a06c40 !important;
+}
+
+/* Buttons */
+.btn-success {
+  background-color: #106159 !important;
+  border-color: #106159 !important;
+}
+.btn-success:hover {
+  background-color: #0d4a45 !important;
+  border-color: #0d4a45 !important;
+}
+
+.btn-outline-secondary {
+  color: #a06c40 !important;
+  border-color: #a06c40 !important;
+}
+.btn-outline-secondary:hover {
+  background-color: #a06c40 !important;
+  color: #fff !important;
+}
+
+/* Error State */
+.alert-danger {
+  background-color: #fff3f0 !important;
+  border-color: #a06c40 !important;
+  color: #a06c40 !important;
+}
+
+.btn-outline-danger {
+  color: #106159 !important;
+  border-color: #106159 !important;
+}
+.btn-outline-danger:hover {
+  background-color: #106159 !important;
+  color: #fff !important;
+}

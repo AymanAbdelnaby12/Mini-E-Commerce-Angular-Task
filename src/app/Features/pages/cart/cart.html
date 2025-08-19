@@ -1,0 +1,65 @@
+<div class="cart-container">
+  <!-- Loading Spinner -->
+  <div *ngIf="loading" class="loading-overlay">
+    <div class="spinner"></div>
+    <p>Loading your cart...</p>
+  </div>
+
+  <!-- Empty Cart -->
+  <div *ngIf="!loading && !hasItems" class="empty-cart">
+    <img src="https://cdn-icons-png.flaticon.com/512/3670/3670338.png" alt="Empty Cart" class="empty-icon">
+    <h3>Your cart is empty</h3> 
+  </div>
+
+  <!-- Cart Items -->
+  <div *ngIf="!loading && hasItems" class="cart-content">
+    <h2>Your Shopping Cart</h2>
+    <div class="cart-items">
+      <div *ngFor="let item of cart.items" class="cart-item">
+        <img [src]="item.pictureUrl.startsWith('https://localhost:7034/') ? item.pictureUrl : baseUrl + item.pictureUrl" [alt]="item.productName" class="product-image" />
+
+        <div class="item-details">
+          <h4>{{ item.productName }}</h4>
+          <p class="price">{{ item.price | currency:'USD' }}</p>
+        </div>
+
+        <div class="quantity-controls">
+          <button (click)="updateQuantity(item, -1)" class="btn btn-sm btn-outline">−</button>
+          <span class="quantity">{{ item.quantity }}</span>
+          <button (click)="updateQuantity(item, 1)" class="btn btn-sm btn-outline">+</button>
+        </div>
+
+        <div class="item-total">
+          {{ item.price * item.quantity | currency:'USD' }}
+        </div>
+
+        <button (click)="removeItem(item.id)" class="btn btn-delete">×</button>
+      </div>
+    </div>
+
+    <!-- Cart Summary -->
+    <div class="cart-summary">
+      <h3>Order Summary</h3>
+      <div class="summary-row">
+        <span>Subtotal ({{ cart.items?.length }} items)</span>
+        <span>{{ cartTotal | currency:'USD' }}</span>
+      </div>
+      <div class="summary-row">
+        <span>Shipping</span>
+        <span>Free</span>
+      </div>
+      <hr />
+      <div class="summary-row total">
+        <strong>Total</strong>
+        <strong>{{ cartTotal | currency:'USD' }}</strong>
+      </div>
+      <button (click)="clearCart()" class="btn btn-clear-all btn-danger">Clear Cart</button>
+      <button class="btn btn-checkout">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="error" class="error-message">
+    {{ error }}
+  </div>
+</div>
